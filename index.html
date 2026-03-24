@@ -1,0 +1,1148 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rủi ro Khí hậu & Hiệu suất ESG | China Evidence</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=IBM+Plex+Mono:wght@300;400;600&family=IBM+Plex+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #070a0e;
+    --surface: #0d1117;
+    --surface2: #161b22;
+    --border: #21262d;
+    --accent-green: #39d353;
+    --accent-amber: #f0a500;
+    --accent-red: #f85149;
+    --accent-blue: #58a6ff;
+    --accent-purple: #bc8cff;
+    --text-primary: #e6edf3;
+    --text-secondary: #8b949e;
+    --text-muted: #484f58;
+    --glow-green: rgba(57, 211, 83, 0.15);
+    --glow-amber: rgba(240, 165, 0, 0.15);
+    --glow-red: rgba(248, 81, 73, 0.15);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text-primary);
+    font-family: 'IBM Plex Sans', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+    cursor: default;
+  }
+
+  /* GRID BACKGROUND */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(57,211,83,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(57,211,83,0.03) 1px, transparent 1px);
+    background-size: 60px 60px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* SCAN LINE */
+  body::after {
+    content: '';
+    position: fixed;
+    top: -100%;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(transparent, rgba(57,211,83,0.4), transparent);
+    animation: scan 8s linear infinite;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  @keyframes scan {
+    to { top: 200%; }
+  }
+
+  .container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 32px;
+    position: relative;
+    z-index: 2;
+  }
+
+  /* ─── HERO ─── */
+  .hero {
+    padding: 80px 0 60px;
+    position: relative;
+  }
+
+  .hero-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    color: var(--accent-green);
+    text-transform: uppercase;
+    margin-bottom: 20px;
+    opacity: 0;
+    animation: fadeUp 0.6s ease forwards 0.1s;
+  }
+
+  .hero-label::before {
+    content: '> ';
+    color: var(--text-muted);
+  }
+
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: 900;
+    line-height: 1.1;
+    margin-bottom: 12px;
+    opacity: 0;
+    animation: fadeUp 0.6s ease forwards 0.2s;
+  }
+
+  .hero-title .highlight {
+    color: var(--accent-green);
+    position: relative;
+  }
+
+  .hero-subtitle {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 13px;
+    color: var(--text-secondary);
+    margin-bottom: 40px;
+    opacity: 0;
+    animation: fadeUp 0.6s ease forwards 0.3s;
+  }
+
+  .hero-meta {
+    display: flex;
+    gap: 32px;
+    flex-wrap: wrap;
+    opacity: 0;
+    animation: fadeUp 0.6s ease forwards 0.4s;
+  }
+
+  .meta-chip {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    color: var(--text-secondary);
+    border: 1px solid var(--border);
+    padding: 6px 14px;
+    border-radius: 2px;
+    background: var(--surface);
+  }
+
+  .meta-chip .dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--accent-green);
+    animation: pulse 2s ease infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+  }
+
+  /* ─── SECTION TITLES ─── */
+  .section {
+    margin-bottom: 60px;
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+
+  .section.visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 28px;
+  }
+
+  .section-number {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    color: var(--text-muted);
+    letter-spacing: 0.15em;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--text-primary);
+  }
+
+  .section-line {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(to right, var(--border), transparent);
+  }
+
+  /* ─── CARDS ─── */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 28px;
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.3s;
+  }
+
+  .card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+  }
+
+  .card.green::before { background: var(--accent-green); }
+  .card.amber::before { background: var(--accent-amber); }
+  .card.red::before { background: var(--accent-red); }
+  .card.blue::before { background: var(--accent-blue); }
+  .card.purple::before { background: var(--accent-purple); }
+
+  .card:hover { border-color: #30363d; }
+
+  /* ─── RESEARCH TOPIC ─── */
+  .topic-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent-green);
+    padding: 28px 32px;
+    border-radius: 2px;
+    position: relative;
+  }
+
+  .topic-card p {
+    font-size: 15px;
+    line-height: 1.8;
+    color: var(--text-secondary);
+  }
+
+  .topic-card .question {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem;
+    color: var(--text-primary);
+    margin-bottom: 12px;
+    font-style: italic;
+  }
+
+  /* ─── DATA STATS ─── */
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+
+  .stat-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 24px;
+    border-radius: 4px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+
+  .stat-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+  }
+
+  .stat-number {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 2.2rem;
+    font-weight: 600;
+    color: var(--accent-green);
+    line-height: 1;
+    margin-bottom: 6px;
+    display: block;
+  }
+
+  .stat-label {
+    font-size: 11px;
+    color: var(--text-secondary);
+    letter-spacing: 0.05em;
+  }
+
+  .stat-card::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 60px;
+    background: var(--glow-green);
+    filter: blur(20px);
+    pointer-events: none;
+  }
+
+  /* ─── METHOD STEPS ─── */
+  .method-steps {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .step {
+    display: grid;
+    grid-template-columns: 48px 1fr;
+    gap: 16px;
+    align-items: start;
+  }
+
+  .step-num {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    color: var(--accent-green);
+    background: var(--glow-green);
+    border: 1px solid rgba(57,211,83,0.2);
+    width: 48px; height: 48px;
+    display: flex; align-items: center; justify-content: center;
+    border-radius: 2px;
+    flex-shrink: 0;
+  }
+
+  .step-content {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    padding: 14px 18px;
+    border-radius: 2px;
+  }
+
+  .step-title {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text-primary);
+    margin-bottom: 4px;
+  }
+
+  .step-desc {
+    font-size: 12px;
+    color: var(--text-secondary);
+    line-height: 1.6;
+  }
+
+  /* ─── DATA SOURCES ─── */
+  .sources-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+
+  .source-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 22px;
+    border-radius: 4px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .source-icon {
+    font-size: 1.6rem;
+    margin-bottom: 12px;
+    display: block;
+  }
+
+  .source-name {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 6px;
+  }
+
+  .source-desc {
+    font-size: 12px;
+    color: var(--text-secondary);
+    line-height: 1.6;
+  }
+
+  .source-tag {
+    display: inline-block;
+    margin-top: 10px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    padding: 3px 8px;
+    border-radius: 2px;
+    background: var(--surface2);
+    color: var(--text-muted);
+    border: 1px solid var(--border);
+  }
+
+  /* ─── RESULTS ─── */
+  .result-main {
+    background: var(--surface);
+    border: 1px solid rgba(248,81,73,0.3);
+    border-radius: 4px;
+    padding: 28px;
+    margin-bottom: 20px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .result-main::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--glow-red);
+    pointer-events: none;
+  }
+
+  .result-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    color: var(--accent-red);
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+
+  .result-text {
+    font-size: 15px;
+    line-height: 1.8;
+    color: var(--text-secondary);
+  }
+
+  .result-text strong {
+    color: var(--text-primary);
+    font-weight: 500;
+  }
+
+  /* ─── ESG BAR CHART ─── */
+  .esg-comparison {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 20px;
+  }
+
+  .esg-bar-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 20px;
+    border-radius: 4px;
+  }
+
+  .bar-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    color: var(--text-secondary);
+    margin-bottom: 10px;
+    display: flex;
+    justify-content: space-between;
+  }
+
+  .bar-label .letter {
+    font-size: 1.4rem;
+    font-weight: 600;
+  }
+
+  .bar-track {
+    background: var(--surface2);
+    height: 8px;
+    border-radius: 4px;
+    overflow: hidden;
+    margin-bottom: 8px;
+  }
+
+  .bar-fill {
+    height: 100%;
+    border-radius: 4px;
+    transition: width 1.5s cubic-bezier(0.25, 1, 0.5, 1);
+    width: 0;
+  }
+
+  .bar-fill.red { background: var(--accent-red); }
+  .bar-fill.amber { background: var(--accent-amber); }
+
+  .bar-caption {
+    font-size: 11px;
+    color: var(--text-muted);
+  }
+
+  /* ─── MODERATORS ─── */
+  .moderators-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+  }
+
+  .mod-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 20px;
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.3s, transform 0.2s;
+    cursor: default;
+  }
+
+  .mod-card:hover {
+    border-color: rgba(240,165,0,0.4);
+    transform: translateY(-2px);
+  }
+
+  .mod-card::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 50px;
+    background: var(--glow-amber);
+    filter: blur(15px);
+    pointer-events: none;
+  }
+
+  .mod-icon {
+    font-size: 1.6rem;
+    margin-bottom: 10px;
+    display: block;
+  }
+
+  .mod-name {
+    font-weight: 500;
+    font-size: 13px;
+    color: var(--text-primary);
+    margin-bottom: 6px;
+  }
+
+  .mod-desc {
+    font-size: 12px;
+    color: var(--text-secondary);
+    line-height: 1.6;
+  }
+
+  .mod-badge {
+    display: inline-block;
+    margin-top: 8px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    padding: 3px 8px;
+    background: rgba(240,165,0,0.1);
+    border: 1px solid rgba(240,165,0,0.3);
+    color: var(--accent-amber);
+    border-radius: 2px;
+  }
+
+  /* ─── HETEROGENEOUS EFFECTS ─── */
+  .hetero-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+  }
+
+  .hetero-table th {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    text-align: left;
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .hetero-table td {
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--surface2);
+    color: var(--text-secondary);
+    vertical-align: middle;
+  }
+
+  .hetero-table tr:last-child td { border-bottom: none; }
+
+  .hetero-table tr:hover td { background: var(--surface2); }
+
+  .impact-bar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .impact-fill {
+    height: 6px;
+    background: var(--accent-red);
+    border-radius: 3px;
+    transition: width 1.5s ease;
+  }
+
+  .impact-val {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    color: var(--accent-red);
+    min-width: 30px;
+  }
+
+  .tag-group {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    color: var(--text-primary);
+  }
+
+  .tag-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  /* ─── CONCLUSION ─── */
+  .conclusion-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+
+  .conclusion-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 28px;
+  }
+
+  .conclusion-box.policy {
+    border-color: rgba(88,166,255,0.3);
+  }
+
+  .conclusion-box.policy::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(88,166,255,0.05);
+    border-radius: 4px;
+    pointer-events: none;
+  }
+
+  .conclusion-box { position: relative; }
+
+  .box-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+
+  .box-icon {
+    font-size: 1.3rem;
+  }
+
+  .box-title {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+  }
+
+  .box-title.green { color: var(--accent-green); }
+  .box-title.blue { color: var(--accent-blue); }
+
+  .box-items {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .box-items li {
+    font-size: 13px;
+    color: var(--text-secondary);
+    line-height: 1.6;
+    padding-left: 14px;
+    position: relative;
+  }
+
+  .box-items li::before {
+    content: '—';
+    position: absolute;
+    left: 0;
+    color: var(--text-muted);
+  }
+
+  /* ─── DIVIDER ─── */
+  .divider {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 48px 0;
+  }
+
+  /* ─── FOOTER ─── */
+  .footer {
+    padding: 32px 0 48px;
+    border-top: 1px solid var(--border);
+  }
+
+  .footer-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .footer-text {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    color: var(--text-muted);
+  }
+
+  .footer-badge {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    padding: 5px 12px;
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+    border-radius: 2px;
+  }
+
+  /* ─── ANIMATIONS ─── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: none; }
+  }
+
+  /* ─── TOOLTIP ─── */
+  [data-tip] {
+    position: relative;
+    cursor: help;
+    border-bottom: 1px dashed var(--text-muted);
+  }
+
+  [data-tip]:hover::after {
+    content: attr(data-tip);
+    position: absolute;
+    bottom: calc(100% + 8px);
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    color: var(--text-primary);
+    font-size: 11px;
+    padding: 6px 10px;
+    border-radius: 3px;
+    white-space: nowrap;
+    z-index: 100;
+    pointer-events: none;
+    font-family: 'IBM Plex Sans', sans-serif;
+  }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 700px) {
+    .stats-grid, .sources-grid, .moderators-grid { grid-template-columns: 1fr; }
+    .esg-comparison, .conclusion-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-label">Nghiên cứu học thuật · ESG · Biến đổi khí hậu</div>
+    <h1 class="hero-title">
+      Rủi ro Khí hậu & <span class="highlight">Hiệu suất ESG</span><br>của Doanh nghiệp
+    </h1>
+    <p class="hero-subtitle">// Bằng chứng từ thị trường chứng khoán Trung Quốc (2010–2019)</p>
+    <div class="hero-meta">
+      <div class="meta-chip"><span class="dot"></span> 3.383 doanh nghiệp A-shares</div>
+      <div class="meta-chip"><span class="dot"></span> 24.040 quan sát</div>
+      <div class="meta-chip"><span class="dot"></span> Nguồn: CSMAR · Hexun · Germanwatch</div>
+    </div>
+  </div>
+
+  <!-- 01. CHỦ ĐỀ -->
+  <div class="section" id="s1">
+    <div class="section-header">
+      <span class="section-number">01</span>
+      <h2 class="section-title">Câu hỏi Nghiên cứu</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="topic-card">
+      <p class="question">Rủi ro khí hậu đóng vai trò là "lực đẩy ngược" thúc đẩy ESG,<br>hay là "tác động phá hủy" gây cản trở hiệu suất?</p>
+      <p>Nghiên cứu xem xét tác động của <span data-tip="Climate Risk Index — chỉ số do Germanwatch cung cấp">rủi ro khí hậu</span> đối với hiệu quả hoạt động <strong style="color:var(--text-primary)">môi trường (E), xã hội (S) và quản trị (G)</strong> của các doanh nghiệp niêm yết tại Trung Quốc — thị trường mới nổi lớn nhất thế giới với áp lực biến đổi khí hậu ngày càng gia tăng.</p>
+    </div>
+  </div>
+
+  <!-- 02. DỮ LIỆU -->
+  <div class="section" id="s2">
+    <div class="section-header">
+      <span class="section-number">02</span>
+      <h2 class="section-title">Dữ liệu Nghiên cứu</h2>
+      <div class="section-line"></div>
+    </div>
+
+    <div class="stats-grid" style="margin-bottom:20px">
+      <div class="stat-card">
+        <span class="stat-number" data-count="3383">0</span>
+        <span class="stat-label">Doanh nghiệp A-shares niêm yết</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-number" data-count="24040">0</span>
+        <span class="stat-label">Quan sát năm-công ty</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-number" data-count="10">0</span>
+        <span class="stat-label">Năm dữ liệu (2010–2019)</span>
+      </div>
+    </div>
+
+    <div class="sources-grid">
+      <div class="source-card">
+        <span class="source-icon">🏦</span>
+        <div class="source-name">CSMAR</div>
+        <p class="source-desc">Chỉ số tài chính & quản trị doanh nghiệp — cơ sở dữ liệu học thuật hàng đầu Trung Quốc</p>
+        <span class="source-tag">Tài chính · Quản trị</span>
+      </div>
+      <div class="source-card">
+        <span class="source-icon">📊</span>
+        <div class="source-name">Hexun.com</div>
+        <p class="source-desc">Điểm số & xếp hạng hiệu suất ESG — nền tảng tài chính uy tín tại Trung Quốc</p>
+        <span class="source-tag">ESG Score</span>
+      </div>
+      <div class="source-card">
+        <span class="source-icon">🌍</span>
+        <div class="source-name">Germanwatch</div>
+        <p class="source-desc">Chỉ số Rủi ro Khí hậu (CRI) — tổ chức nghiên cứu độc lập của Đức</p>
+        <span class="source-tag">Climate Risk Index</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 03. PHƯƠNG PHÁP -->
+  <div class="section" id="s3">
+    <div class="section-header">
+      <span class="section-number">03</span>
+      <h2 class="section-title">Phương pháp Nghiên cứu</h2>
+      <div class="section-line"></div>
+    </div>
+
+    <div class="method-steps">
+      <div class="step">
+        <div class="step-num">M1</div>
+        <div class="step-content">
+          <div class="step-title">Mô hình hồi quy cơ sở (Fixed Effects)</div>
+          <div class="step-desc">Áp dụng hiệu ứng cố định + sai số chuẩn mạnh cấp doanh nghiệp để đánh giá tác động của CRI lên điểm ESG tổng hợp</div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">M2</div>
+        <div class="step-content">
+          <div class="step-title">Kiểm tra độ bền (Robustness Tests)</div>
+          <div class="step-desc">Thay thế thước đo rủi ro khí hậu, thêm biến kiểm soát vĩ mô, loại bỏ các tỉnh rủi ro cao, đánh giá riêng thành phần E và S</div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">M3</div>
+        <div class="step-content">
+          <div class="step-title">2SLS với Biến Công cụ (IV Estimation)</div>
+          <div class="step-desc">Biến công cụ: mức CRI trung bình của 12 quốc gia láng giềng — giải quyết vấn đề nội sinh triệt để</div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">M4</div>
+        <div class="step-content">
+          <div class="step-title">Mô hình Điều tiết & Phân tích Chéo</div>
+          <div class="step-desc">Xác nhận vai trò khuếch đại của hạn chế tài chính, đa dạng hóa, truyền thông; so sánh ảnh hưởng không đồng nhất theo loại hình sở hữu, nhà đầu tư tổ chức và chu kỳ sống</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 04. KẾT QUẢ -->
+  <div class="section" id="s4">
+    <div class="section-header">
+      <span class="section-number">04</span>
+      <h2 class="section-title">Kết quả Nghiên cứu</h2>
+      <div class="section-line"></div>
+    </div>
+
+    <div class="result-main">
+      <div class="result-label">⚠ Phát hiện chính</div>
+      <p class="result-text">
+        Rủi ro khí hậu <strong>làm suy giảm đáng kể</strong> hiệu suất ESG của các doanh nghiệp niêm yết tại Trung Quốc. Thành phần <strong>Trách nhiệm Môi trường (E)</strong> chịu tác động tiêu cực nặng nề hơn so với <strong>Trách nhiệm Xã hội (S)</strong>.
+      </p>
+    </div>
+
+    <div class="esg-comparison">
+      <div class="esg-bar-card">
+        <div class="bar-label">
+          <span class="letter" style="color:var(--accent-red)">E</span>
+          <span>Môi trường</span>
+        </div>
+        <div class="bar-track">
+          <div class="bar-fill red" data-width="82"></div>
+        </div>
+        <p class="bar-caption">Tác động tiêu cực mạnh — môi trường chịu gánh nặng lớn nhất</p>
+      </div>
+      <div class="esg-bar-card">
+        <div class="bar-label">
+          <span class="letter" style="color:var(--accent-amber)">S</span>
+          <span>Xã hội</span>
+        </div>
+        <div class="bar-track">
+          <div class="bar-fill amber" data-width="48"></div>
+        </div>
+        <p class="bar-caption">Tác động tiêu cực vừa phải — ít chịu ảnh hưởng hơn thành phần E</p>
+      </div>
+    </div>
+
+    <!-- MODERATORS -->
+    <p style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--text-muted);letter-spacing:0.15em;text-transform:uppercase;margin-bottom:14px;">Yếu tố khuếch đại tác động tiêu cực</p>
+    <div class="moderators-grid">
+      <div class="mod-card">
+        <span class="mod-icon">💰</span>
+        <div class="mod-name">Hạn chế tài chính</div>
+        <p class="mod-desc">Doanh nghiệp gặp khó khăn thanh khoản — tác động tiêu cực của rủi ro khí hậu lên ESG trở nên trầm trọng hơn</p>
+        <span class="mod-badge">Khuếch đại ×</span>
+      </div>
+      <div class="mod-card">
+        <span class="mod-icon">🌐</span>
+        <div class="mod-name">Đa dạng hóa kinh doanh</div>
+        <p class="mod-desc">Mở rộng hoạt động quá nhiều ngành — phân tán nguồn lực, giảm khả năng đầu tư ESG</p>
+        <span class="mod-badge">Khuếch đại ×</span>
+      </div>
+      <div class="mod-card">
+        <span class="mod-icon">📰</span>
+        <div class="mod-name">Chú ý từ truyền thông</div>
+        <p class="mod-desc">Bị giám sát truyền thông quá mức — áp lực ngắn hạn làm lệch ưu tiên quản trị ESG dài hạn</p>
+        <span class="mod-badge">Khuếch đại ×</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 05. NHÓM DOANH NGHIỆP -->
+  <div class="section" id="s5">
+    <div class="section-header">
+      <span class="section-number">05</span>
+      <h2 class="section-title">Tác động Không đồng nhất</h2>
+      <div class="section-line"></div>
+    </div>
+
+    <div class="card" style="padding: 0; overflow:hidden;">
+      <table class="hetero-table">
+        <thead>
+          <tr>
+            <th>Nhóm doanh nghiệp</th>
+            <th>Đặc điểm</th>
+            <th>Mức độ ảnh hưởng</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              <div class="tag-group">
+                <span class="tag-dot" style="background:var(--accent-red)"></span>
+                Doanh nghiệp Nhà nước (SOEs)
+              </div>
+            </td>
+            <td style="color:var(--text-muted);font-size:12px;">Sở hữu nhà nước, quản trị quan liêu</td>
+            <td>
+              <div class="impact-bar">
+                <div class="impact-fill" data-width="88" style="width:0"></div>
+                <span class="impact-val">Cao</span>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <div class="tag-group">
+                <span class="tag-dot" style="background:var(--accent-amber)"></span>
+                NĐT Tổ chức nắm giữ cao
+              </div>
+            </td>
+            <td style="color:var(--text-muted);font-size:12px;">Tỷ lệ institutional investors lớn</td>
+            <td>
+              <div class="impact-bar">
+                <div class="impact-fill" data-width="72" style="width:0"></div>
+                <span class="impact-val">Cao</span>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <div class="tag-group">
+                <span class="tag-dot" style="background:var(--accent-purple)"></span>
+                Giai đoạn Tăng trưởng
+              </div>
+            </td>
+            <td style="color:var(--text-muted);font-size:12px;">Đang trong chu kỳ mở rộng</td>
+            <td>
+              <div class="impact-bar">
+                <div class="impact-fill" data-width="65" style="width:0"></div>
+                <span class="impact-val">Cao</span>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <div class="tag-group">
+                <span class="tag-dot" style="background:var(--accent-blue)"></span>
+                Giai đoạn Suy thoái
+              </div>
+            </td>
+            <td style="color:var(--text-muted);font-size:12px;">Cuối chu kỳ sống doanh nghiệp</td>
+            <td>
+              <div class="impact-bar">
+                <div class="impact-fill" data-width="60" style="width:0"></div>
+                <span class="impact-val">Cao</span>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <div class="tag-group">
+                <span class="tag-dot" style="background:var(--accent-green)"></span>
+                Doanh nghiệp Tư nhân
+              </div>
+            </td>
+            <td style="color:var(--text-muted);font-size:12px;">Sở hữu tư nhân, linh hoạt hơn</td>
+            <td>
+              <div class="impact-bar">
+                <div class="impact-fill" data-width="35" style="width:0;background:var(--accent-green)"></div>
+                <span class="impact-val" style="color:var(--accent-green)">Thấp</span>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- 06. KẾT LUẬN -->
+  <div class="section" id="s6">
+    <div class="section-header">
+      <span class="section-number">06</span>
+      <h2 class="section-title">Kết luận & Hàm ý Chính sách</h2>
+      <div class="section-line"></div>
+    </div>
+
+    <div class="conclusion-grid">
+      <div class="conclusion-box">
+        <div class="box-header">
+          <span class="box-icon">🔬</span>
+          <span class="box-title green">Kết luận chính</span>
+        </div>
+        <ul class="box-items">
+          <li>Rủi ro khí hậu <strong style="color:var(--text-primary)">làm suy giảm đáng kể</strong> hiệu suất ESG — nhất quán qua mọi kiểm tra độ tin cậy</li>
+          <li>Thành phần <strong style="color:var(--text-primary)">Môi trường (E)</strong> bị ảnh hưởng nặng hơn Xã hội (S)</li>
+          <li>Ba yếu tố khuếch đại: hạn chế tài chính, đa dạng hóa, và truyền thông</li>
+          <li>SOEs, NĐT tổ chức cao, giai đoạn tăng trưởng & suy thoái chịu ảnh hưởng rõ rệt nhất</li>
+        </ul>
+      </div>
+      <div class="conclusion-box policy">
+        <div class="box-header">
+          <span class="box-icon">🏛️</span>
+          <span class="box-title blue">Khuyến nghị chính sách</span>
+        </div>
+        <ul class="box-items">
+          <li>Nhà hoạch định chính sách cần <strong style="color:var(--text-primary)">theo dõi ESG</strong> trong các năm rủi ro khí hậu cao</li>
+          <li>Thiết lập <strong style="color:var(--text-primary)">chính sách trợ cấp</strong> khuyến khích doanh nghiệp đầu tư vào quản trị ESG</li>
+          <li>Áp dụng <strong style="color:var(--text-primary)">quy chuẩn linh hoạt</strong> cho nhóm doanh nghiệp đa ngành và gặp khó khăn tài chính</li>
+          <li>Đặc biệt chú ý "<strong style="color:var(--text-primary)">hiệu ứng nhân lên tiêu cực</strong>" của rủi ro khí hậu lên ESG</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <span class="footer-text">// Does climate risk impact firms' ESG performance? Evidence from China</span>
+      <span class="footer-badge">Dữ liệu: 2010–2019 · China A-shares</span>
+    </div>
+  </footer>
+
+</div>
+
+<script>
+  // ─── INTERSECTION OBSERVER ───
+  const sections = document.querySelectorAll('.section');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  sections.forEach(s => observer.observe(s));
+
+  // ─── COUNT-UP ANIMATION ───
+  function animateCount(el) {
+    const target = parseInt(el.dataset.count);
+    const duration = 1600;
+    const start = performance.now();
+    function update(now) {
+      const elapsed = now - start;
+      const progress = Math.min(elapsed / duration, 1);
+      const eased = 1 - Math.pow(1 - progress, 4);
+      el.textContent = Math.floor(eased * target).toLocaleString('vi-VN');
+      if (progress < 1) requestAnimationFrame(update);
+    }
+    requestAnimationFrame(update);
+  }
+
+  const counterObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        animateCount(entry.target);
+        counterObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.5 });
+
+  document.querySelectorAll('[data-count]').forEach(el => counterObserver.observe(el));
+
+  // ─── BAR ANIMATIONS ───
+  const barObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const bar = entry.target;
+        const w = bar.dataset.width;
+        setTimeout(() => { bar.style.width = w + '%'; }, 100);
+        barObserver.unobserve(bar);
+      }
+    });
+  }, { threshold: 0.5 });
+
+  document.querySelectorAll('.bar-fill[data-width]').forEach(b => barObserver.observe(b));
+
+  // ─── TABLE IMPACT BAR ANIMATIONS ───
+  const impactObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const fills = entry.target.querySelectorAll('.impact-fill[data-width]');
+        fills.forEach((f, i) => {
+          setTimeout(() => {
+            f.style.transition = 'width 1.2s cubic-bezier(0.25, 1, 0.5, 1)';
+            f.style.width = (parseInt(f.dataset.width) * 0.6) + 'px';
+          }, i * 120);
+        });
+        impactObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.3 });
+
+  const table = document.querySelector('.hetero-table');
+  if (table) impactObserver.observe(table);
+</script>
+</body>
+</html>
